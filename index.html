@@ -192,6 +192,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 .term-out .ans a:hover{color:var(--paper)}
 .term-out .thinking{color:var(--faint)}
 .term-out .thinking i{font-style:normal;animation:blink 1s steps(1) infinite}
+.term-out .pre{white-space:pre-wrap;font-family:var(--mono)}
+.term-out .dim2{color:var(--faint)}
 @media(max-width:640px){.term-out{height:132px}.term-head .badge{display:none}}
 .term-line{display:flex;align-items:center;gap:8px;margin-top:6px}
 .term-line .prompt{color:var(--green);font-size:12.5px;white-space:nowrap}
@@ -239,10 +241,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <div class="resp-head"><span class="method">GET</span><span>/developer/rushikesh</span><span class="status">200 OK</span></div>
 <pre id="json"></pre>
 <div class="term">
-<div class="term-head"><span class="gr">●</span><span><b>rishi-agent</b> <span class="dim">— ask about Rushikesh</span></span><span class="badge">answers from his profile</span></div>
+<div class="term-head"><span class="gr">●</span><span><b>rishi-agent</b> <span class="dim">— CMD · ask or type <b>help</b></span></span><span class="badge">shell + agent</span></div>
 <div class="term-out" id="termout" aria-live="polite"></div>
-<div class="term-line"><span class="prompt">you@ask:~$</span><input id="termin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ask about Rishi… e.g. why hire him?" aria-label="Ask rishi-agent a question about Rushikesh"></div>
-<div class="chips"><button type="button" data-q="Why should we hire Rishi?">Why hire Rishi?</button><button type="button" data-q="What is his best project?">Best project?</button><button type="button" data-q="What are his skills?">Skills?</button><button type="button" data-q="What is his education?">Education?</button><button type="button" data-q="How can I contact him?">Contact?</button><button type="button" data-cmd="help">help</button></div>
+<div class="term-line"><span class="prompt" id="termprompt">you@rishi:~$</span><input id="termin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help, ls, neofetch — or ask: why hire him?" aria-label="rishi-agent command line: type a command or ask a question about Rushikesh"></div>
+<div class="chips"><button type="button" data-cmd="help">help</button><button type="button" data-cmd="ls">ls</button><button type="button" data-cmd="neofetch">neofetch</button><button type="button" data-cmd="open roamly">open roamly</button><button type="button" data-q="Why should we hire Rishi?">Why hire Rishi?</button><button type="button" data-cmd="contact">contact</button></div>
 </div>
 <div class="resp-foot"><span>content-type: application/json</span><span>response time <b id="rt">— ms</b></span></div>
 </div>
@@ -267,14 +269,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 </dl>
 </div>
 <div class="counts reveal">
-<div><b>5<i>.</i></b><span>Projects built</span></div>
+<div><b>3<i>.</i></b><span>Featured builds</span></div>
 <div><b>1<i>.</i></b><span>Live in production</span></div>
-<div><b>2<i>.</i></b><span>Databases used</span></div>
+<div><b>1<i>.</i></b><span>Research paper co-authored</span></div>
 </div>
 <ul class="principles">
 <li class="reveal"><span class="no">/01</span><h3>APIs that make sense</h3><p>REST endpoints designed around real use cases — booking, scheduling, notifications — with validation and clear responses.</p></li>
 <li class="reveal"><span class="no">/02</span><h3>Data done properly</h3><p>MySQL and MongoDB modelling with Hibernate/JPA, so relationships, constraints and queries stay clean as features grow.</p></li>
-<li class="reveal"><span class="no">/03</span><h3>AI, applied</h3><p>MCA in AI plus hands-on Spring AI work — AI features added to backends where they solve a real problem, not as decoration.</p></li>
+<li class="reveal"><span class="no">/03</span><h3>AI, applied</h3><p>MCA in AI, co-authored research on intelligent notification prioritisation, and currently learning Spring AI — AI where it solves a real problem, not as decoration.</p></li>
 </ul>
 </div></section>
 
@@ -288,7 +290,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <div class="dep reveal"><span class="name">Spring Boot<small>REST APIs, validation, clean service layers</small></span><span class="coord">org.springframework.boot</span><span class="tag core">CORE</span></div>
 <div class="dep reveal"><span class="name">REST APIs<small>Endpoints designed around real use cases</small></span><span class="coord">dev.rushikesh:rest</span><span class="tag core">CORE</span></div>
 <div class="dep reveal"><span class="name">Hibernate / JPA<small>Entities, relationships, constraints</small></span><span class="coord">org.hibernate.orm</span><span class="tag">WORKING</span></div>
-<div class="dep reveal"><span class="name">Spring AI<small>AI models behind normal REST endpoints</small></span><span class="coord">org.springframework.ai</span><span class="tag">WORKING</span></div>
+<div class="dep reveal"><span class="name">Spring AI<small>Currently learning — AI inside Java backends</small></span><span class="coord">org.springframework.ai</span><span class="tag">LEARNING</span></div>
 <div class="dep reveal"><span class="name">Node.js + Express<small>Live Roamly backend · TicketHub API in TypeScript</small></span><span class="coord">dev.rushikesh:node</span><span class="tag">WORKING</span></div>
 </div>
 
@@ -308,12 +310,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <div class="dep reveal"><span class="name">C# + ASP.NET Core MVC<small>PlayHub PU, with Bootstrap</small></span><span class="coord">dev.rushikesh:dotnet</span><span class="tag">WORKING</span></div>
 <div class="dep reveal"><span class="name">Git · GitHub · Maven · Postman<small>Version, build, test every endpoint</small></span><span class="coord">dev.rushikesh:tools</span><span class="tag">WORKING</span></div>
 </div>
-<p class="learning">currently resolving: deeper DSA &amp; SQL for interviews, production Spring patterns</p>
+<p class="learning">currently resolving: Spring AI, deeper DSA &amp; SQL for interviews, production Spring patterns</p>
 </div></section>
 
 <section id="work"><div class="wrap">
-<div class="sec-head reveal"><span class="route">GET /work</span><h2>Endpoint Index</h2><span class="note">5 routes · 1 live</span></div>
-<p class="sec-sub reveal">Real projects, real code. Tap a route to expand it — start with the live one.</p>
+<div class="sec-head reveal"><span class="route">GET /work</span><h2>Endpoint Index</h2><span class="note">3 builds · research · OSS · 1 live</span></div>
+<p class="sec-sub reveal">Real builds, real research, real open source. Tap a route to expand it — start with the live one.</p>
 <div class="rows">
 
 <div class="row open">
@@ -347,23 +349,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 </div></div></div></div>
 
 <div class="row">
-<button class="row-btn" aria-expanded="false"><span class="no">04</span><span class="m post">POST</span><span class="ttl"><b>Notification System</b><span>/work/notifications — backend service</span></span><span class="tag">202</span><span class="plus">+</span></button>
+<button class="row-btn" aria-expanded="false"><span class="no">04</span><span class="m">GET</span><span class="ttl"><b>Intelligent Notification Prioritisation</b><span>/work/research — co-authored paper</span></span><span class="tag">RESEARCH</span><span class="plus">+</span></button>
 <div class="row-body"><div class="row-inner"><div class="row-content">
-<div><h4>Problem</h4><p>Notification logic scattered across features becomes unreliable and hard to maintain.</p>
-<p class="tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>REST APIs</span></p>
-<div class="row-links"><a class="btn" href="https://github.com/rushi0n/Notification_System" target="_blank" rel="noopener">View code on GitHub →</a></div></div>
-<div><h4>What I built</h4><p>A dedicated backend alert service other parts of an application call to create and track notifications.</p>
-<p class="hl">★ One clean service boundary — features send an event, the service owns storage and delivery state.</p></div>
+<div><h4>Problem</h4><p>People receive far more notifications than they can act on — important alerts get buried under noise.</p>
+<p class="tech"><span>Research</span><span>AI / ML</span><span>Notification Prioritisation</span></p>
+<div class="row-links"><span class="btn" aria-disabled="true">Parul University · co-authored research</span></div></div>
+<div><h4>What we did</h4><p>Co-authored a research paper on intelligent notification prioritisation at Parul University, with Niraj Pawar, Vatsal Vyas and Prof. Payal Parekh — studying how systems can rank notifications so the important ones surface first.</p>
+<p class="hl">★ Research depth behind the engineering — the thinking that will power a future notification service build.</p></div>
 </div></div></div></div>
 
 <div class="row">
-<button class="row-btn" aria-expanded="false"><span class="no">05</span><span class="m post">POST</span><span class="ttl"><b>Spring AI Chat</b><span>/work/chat — AI backend</span></span><span class="tag">200</span><span class="plus">+</span></button>
+<button class="row-btn" aria-expanded="false"><span class="no">05</span><span class="m post">POST</span><span class="ttl"><b>Open-Source Contribution</b><span>/work/oss — adorno spring preset PR</span></span><span class="tag">IN REVIEW</span><span class="plus">+</span></button>
 <div class="row-body"><div class="row-inner"><div class="row-content">
-<div><h4>Problem</h4><p>Adding a chatbot to a Java backend means wiring an AI model into the API layer cleanly.</p>
-<p class="tech"><span>Java</span><span>Spring Boot</span><span>Spring AI</span><span>REST APIs</span></p>
-<div class="row-links"><a class="btn" href="https://github.com/rushi0n/SpringAiChat" target="_blank" rel="noopener">View code on GitHub →</a></div></div>
-<div><h4>What I built</h4><p>A Spring Boot chatbot backend using Spring AI, exposing chat through REST endpoints a frontend can call directly.</p>
-<p class="hl">★ AI kept behind a normal REST API — the client talks to my backend, not to the model provider.</p></div>
+<div><h4>Problem</h4><p>The adorno tool routes code changes to the right reviewer for Node, Python and Rails — but it did not understand Java/Spring projects.</p>
+<p class="tech"><span>Java / Spring</span><span>YAML</span><span>Shell Tests</span><span>Open Source</span></p>
+<div class="row-links"><a class="btn" href="https://github.com/nicolasmondain/adorno/pull/107" target="_blank" rel="noopener">View Pull Request #107 →</a></div></div>
+<div><h4>What I did</h4><p>Submitted my first open-source Pull Request — <span class="ac">feat(presets): add a java/spring preset</span> — teaching the tool to route Java/Kotlin files to backend, JPA/JdbcTemplate queries to the SQL reviewer, and controllers to the API area, with a test case proving it.</p>
+<p class="hl">★ PR submitted and in maintainer review — real contribution to a real project, tests included.</p></div>
 </div></div></div></div>
 
 </div>
@@ -485,16 +487,17 @@ var KB=[
 {k:["roamly","travel app","live product","live project"],a:'<span class="ac">Roamly</span> is his live travel social &amp; discovery platform — Flutter app with a Node.js/Express + MongoDB backend and JWT auth. It is deployed and running: '+L.roamly+'. Ask me about his other projects too.'},
 {k:["playhub","sports platform","campus sports"],a:'<span class="ac">PlayHub PU</span> is a campus sports platform for Parul University — ground booking, tournaments and equipment — built with ASP.NET Core MVC, C# and Bootstrap. It shows his full-stack breadth beyond Java. Code is on '+L.github+'.'},
 {k:["tickethub","ticket","booking","double booking","double-booking"],a:'<span class="ac">TicketHub</span> is a full-stack ticket-booking platform — Node.js, TypeScript, Express, Prisma and PostgreSQL with a React frontend — built around one hard rule: no double-booking, even when many people book at once. Atomic booking, cancel-once logic, and 53 tests passing.'},
-{k:["notification system","notification","notifications"],a:'His <span class="ac">Notification System</span> is a Java + Spring Boot + MySQL service for sending and managing notifications — clean REST APIs over a relational schema.'},
-{k:["spring ai chat","ai chat","chatbot","chat app"],a:'<span class="ac">Spring AI Chat</span> is where he brings AI into Java — a Spring Boot + Spring AI chat service. Java + AI is his current learning focus.'},
-{k:["best project","favourite project","favorite project","proud","strongest project","top project"],a:'Start with <span class="ac">Roamly</span> — it is live, end-to-end (Flutter + Node.js + MongoDB), and you can open it right now: '+L.roamly+'. For pure Java backend depth, his Notification System and Spring AI Chat show his Spring Boot work — and TicketHub (TypeScript/PostgreSQL) plus PlayHub PU (ASP.NET Core) show his full-stack breadth.'},
-{k:["projects","project","built","build","portfolio","work samples","apps","developed"],a:'He has built 5 projects: <span class="gr">Roamly (live)</span>, PlayHub PU, TicketHub, Notification System and Spring AI Chat. Scroll to <span class="ac">/work</span> or ask me about any one by name.'},
-{k:["hire","why hire","hire him","hire rishi","should we hire","why him","strength","strengths","good candidate","why choose","stand out","different"],a:'Three reasons: <span class="ac">1)</span> real backend depth — Java, Spring Boot, REST APIs, MySQL/MongoDB, not just tutorials. <span class="ac">2)</span> He ships — Roamly is live in production. <span class="ac">3)</span> He is adding AI to Java (Spring AI, MCA in AI), so he grows with where backend is heading. He is open to intern &amp; fresher roles — '+L.email+'.'},
+{k:["notification system","notification","notifications","research","paper","publication"],a:'Good question — he co-authored a <span class="ac">research paper on intelligent notification prioritisation</span> at Parul University, with Niraj Pawar, Vatsal Vyas and Prof. Payal Parekh. A notification service build is planned next; he does not claim a finished one yet.'},
+{k:["open source","oss","adorno","pull request","pr #107","contribution"],a:'He has submitted his first open-source Pull Request: <span class="ac">feat(presets): add a java/spring preset</span> to the adorno project — <a href="https://github.com/nicolasmondain/adorno/pull/107" target="_blank" rel="noopener">PR #107</a>, currently in maintainer review.'},
+{k:["spring ai chat","ai chat","chatbot","chat app"],a:'He is <span class="ac">currently learning Spring AI</span> — studying how AI fits inside Java backends. He does not claim a finished AI chat product yet; Java + AI is his learning direction, backed by his MCA in AI.'},
+{k:["best project","favourite project","favorite project","proud","strongest project","top project"],a:'Start with <span class="ac">Roamly</span> — it is live, end-to-end (Flutter + Node.js + MongoDB), and you can open it right now: '+L.roamly+'. His Java depth shows in his core Spring Boot stack and his open-source Spring preset PR, TicketHub (TypeScript/PostgreSQL) plus PlayHub PU (ASP.NET Core) show full-stack breadth, and he has co-authored research on intelligent notification prioritisation.'},
+{k:["projects","project","built","build","portfolio","work samples","apps","developed"],a:'Three featured builds — <span class="gr">Roamly (live)</span>, PlayHub PU and TicketHub — plus a co-authored research paper on intelligent notification prioritisation and an open-source Pull Request in review. Scroll to <span class="ac">/work</span> or ask me about any one by name.'},
+{k:["hire","why hire","hire him","hire rishi","should we hire","why him","strength","strengths","good candidate","why choose","stand out","different"],a:'Three reasons: <span class="ac">1)</span> real backend depth — Java, Spring Boot, REST APIs, MySQL/MongoDB, not just tutorials. <span class="ac">2)</span> He ships — Roamly is live in production. <span class="ac">3)</span> He is learning to add AI to Java (Spring AI, MCA in AI, co-authored research), so he grows with where backend is heading. He is open to intern &amp; fresher roles — '+L.email+'.'},
 {k:["education","college","degree","study","studying","mca","bcs","cgpi","university","qualification","student","academic","parul"],a:'He is doing his <span class="ac">MCA in AI at Parul University</span>, Vadodara (started Aug 2025, in progress). Before that, a BCS from Savitribai Phule Pune University (2022–2025, CGPI 7.36).'},
 {k:["experience","intern","internship","worked","work history","job history","company"],a:'He worked as an <span class="ac">AI Development Intern</span> (Feb–Apr 2026, remote), alongside building his own projects — including Roamly, which is live. He is now looking for a Java/backend intern or fresher role.'},
-{k:["skills","skill","tech stack","stack","technologies","technology","languages","tools","expertise","proficient"],a:'Core: <span class="ac">Java, Spring Boot, Hibernate/JPA, REST APIs, MySQL, MongoDB, SQL, Git, Maven</span>. Also: Flutter, Node.js/Express, TypeScript, React, PostgreSQL, C#/ASP.NET Core and Spring AI. Backend is his home ground.'},
+{k:["skills","skill","tech stack","stack","technologies","technology","languages","tools","expertise","proficient"],a:'Core: <span class="ac">Java, Spring Boot, Hibernate/JPA, REST APIs, MySQL, MongoDB, SQL, Git, Maven</span>. Also: Flutter, Node.js/Express, TypeScript, React, PostgreSQL and C#/ASP.NET Core — and he is currently learning Spring AI. Backend is his home ground.'},
 {k:["contact","email","reach","phone","call him","connect","message him","get in touch"],a:'Best way: email him at '+L.email+' — he replies. Also on '+L.linkedin+' and '+L.github+'.'},
-{k:["github","code","repositories","repo","open source"],a:'His code lives at '+L.github+' — PlayHub PU, TicketHub, Notification System, Spring AI Chat and the Roamly server are all there.'},
+{k:["github","code","repositories","repo","open source"],a:'His code lives at '+L.github+' — Roamly server, PlayHub PU, TicketHub and his daily DSA practice are there, plus his first open-source PR to adorno.'},
 {k:["linkedin"],a:'Connect with him on '+L.linkedin+' — he is open to Java/backend intern and fresher roles.'},
 {k:["available","availability","join","start","open to work","looking for","fresher","role","roles","job","opportunity","opportunities","when can"],a:'Yes — he is <span class="gr">open_to_work</span> for Java/Backend intern and fresher roles, and can start soon. Preferred: Pune, Ahmedabad, Vadodara, Surat, or remote. Email: '+L.email+'.'},
 {k:["salary","ctc","expected","pay","package","compensation","stipend"],a:'That is best discussed with Rushikesh directly — he is flexible for the right learning opportunity as a fresher. Email him: '+L.email+'.'},
@@ -508,11 +511,11 @@ var KB=[
 {k:["hello","hi","hey","namaste","hola"],a:'Hello! I am rishi-agent. Ask me anything about Rushikesh — his skills, projects, education, or why you should hire him.'}
 ];
 var TECH_YES={
-"spring boot":'Yes — <span class="ac">Spring Boot</span> is his core framework. His Notification System and Spring AI Chat are built on it, with REST APIs and clean data models.',
-"spring":'Yes — <span class="ac">Spring Boot</span> is his core framework, and he is now adding Spring AI on top of it.',
+"spring boot":'Yes — <span class="ac">Spring Boot</span> is his core framework for REST APIs and clean service layers, and his open-source PR adds Spring support to the adorno tool.',
+"spring":'Yes — <span class="ac">Spring Boot</span> is his core framework, and he is currently learning Spring AI on top of it.',
 "java":'<span class="ac">Java</span> is his main language — backend services with Spring Boot, Hibernate/JPA and REST APIs.',
 "rest":'Yes — designing <span class="ac">REST APIs</span> is his daily work in Spring Boot: clean endpoints, correct status codes, logic that holds under load.',
-"mysql":'Yes — <span class="ac">MySQL</span> is core to his Java backend work, used in his Notification System. He also works with MongoDB (Roamly) and PostgreSQL (TicketHub).',
+"mysql":'Yes — <span class="ac">MySQL</span> is core to his Java backend work: schema design, constraints and queries. He also works with MongoDB (Roamly) and PostgreSQL (TicketHub).',
 "mongodb":'Yes — <span class="ac">MongoDB</span> powers Roamly\'s backend, alongside Node.js/Express and JWT auth.',
 "mongo":'Yes — <span class="ac">MongoDB</span> powers Roamly\'s backend, alongside Node.js/Express and JWT auth.',
 "sql":'Yes — <span class="ac">SQL</span> with MySQL is core to his backend work: schemas, queries and data modelling.',
@@ -521,12 +524,12 @@ var TECH_YES={
 "flutter":'Yes — he builds with <span class="ac">Flutter</span> too; the Roamly app is Flutter, talking to his own backend.',
 "node":'Yes — <span class="ac">Node.js/Express</span> runs Roamly\'s live backend, with MongoDB and JWT auth.',
 "express":'Yes — <span class="ac">Node.js/Express</span> runs Roamly\'s live backend, with MongoDB and JWT auth.',
-"spring ai":'Yes — <span class="ac">Spring AI</span> is his current focus: bringing AI into Java backends. See his Spring AI Chat project.',
+"spring ai":'He is <span class="ac">currently learning Spring AI</span> — bringing AI into Java backends is his direction, backed by his MCA in AI. He will claim a product only once he has built one.',
 "git":'Yes — <span class="ac">Git</span> is part of his everyday workflow; his code is at '+L.github+'.',
 "maven":'Yes — <span class="ac">Maven</span> is his build tool for Java/Spring Boot projects.',
 "jwt":'Yes — <span class="ac">JWT auth</span> secures Roamly\'s backend.',
 "javascript":'He uses JavaScript with Node.js/Express on Roamly\'s backend, though Java is his main language.',
-"ai":'Yes — he is doing an <span class="ac">MCA in AI</span> and building with Spring AI. Java + AI is his direction.',
+"ai":'Yes — he is doing an <span class="ac">MCA in AI</span>, co-authored research on intelligent notification prioritisation, and is currently learning Spring AI. Java + AI is his direction.',
 "react":'Yes — he built the <span class="ac">React</span> frontend of TicketHub, typed end to end with TypeScript. His core is still backend.',
 "typescript":'Yes — <span class="ac">TypeScript</span> powers TicketHub: Express API, Prisma and PostgreSQL, plus its React frontend.',
 "postgresql":'Yes — <span class="ac">PostgreSQL</span> with Prisma is TicketHub\'s data layer, including its atomic booking logic.',
@@ -557,8 +560,8 @@ function hinglishReply(q){
     "I am doing very well, thank you for asking. What would you like to know about Rushikesh — his skills, projects, or education?",
     "All good on my side, the server and I are both running fine. Feel free to ask me anything about Rushikesh."]);
   if(/kaun|kon hai/.test(q))return ack+"<span class=\"ac\">Rushikesh Kushare</span> is a Java Backend Developer from Vadodara. He builds REST APIs with Spring Boot, is doing an MCA in AI at Parul University, and his Roamly project is live. Would you like to know more about him?";
-  if(/skill|aata hai|ata hai|seekha/.test(q))return ack+"His core skills are <span class=\"ac\">Java, Spring Boot, REST APIs, MySQL and MongoDB</span>. He also works with Flutter, Node.js and Spring AI. Backend development is his strongest side.";
-  if(/project|banaya|roamly|kaam kiya/.test(q))return ack+"He has built 5 projects. The best one to start with is <span class=\"gr\">Roamly</span>, a live travel platform you can open right now: "+L.roamly+". The others are PlayHub PU, TicketHub, Notification System and Spring AI Chat.";
+  if(/skill|aata hai|ata hai|seekha/.test(q))return ack+"His core skills are <span class=\"ac\">Java, Spring Boot, REST APIs, MySQL and MongoDB</span>. He also works with Flutter and Node.js, and is currently learning Spring AI. Backend development is his strongest side.";
+  if(/project|banaya|roamly|kaam kiya/.test(q))return ack+"He has three featured builds. The best one to start with is <span class=\"gr\">Roamly</span>, a live travel platform you can open right now: "+L.roamly+". The others are PlayHub PU and TicketHub, plus a co-authored research paper and an open-source Pull Request in review.";
   if(/padhai|college|degree|university|mca|study/.test(q))return ack+"He is currently doing an <span class=\"ac\">MCA in AI</span> at Parul University, Vadodara. Before that, he completed a BCS from Savitribai Phule Pune University with a CGPI of 7.36.";
   if(/hire|naukri|job|kyu|kyun/.test(q))return ack+"There are three good reasons: his Java and Spring Boot skills come from real projects, Roamly is live so he knows how to ship, and he is adding AI to his Java work. To talk to him, email "+L.email+".";
   if(/contact|sampark|email|baat karni/.test(q))return ack+"The easiest way is email: "+L.email+" — he does reply. You can also connect with him on "+L.linkedin+".";
@@ -618,9 +621,166 @@ function fact(a,q){
     "Anything else you would like to check about him?"]);
   return s;
 }
+/* --- general answering: math, knowledge, career, fun (built-in, no API) --- */
+var pendingRiddle="";
+function evalMath(expr){
+  var tokens=expr.match(/\d+\.?\d*|sqrt|pi|[+\-*\/%^()]/gi);if(!tokens)return null;
+  var pos=0;
+  function peek(){return tokens[pos];}
+  function parseExpr(){var v=parseTerm();while(peek()==="+"||peek()==="-"){var op=tokens[pos++];var r=parseTerm();v=op==="+"?v+r:v-r;}return v;}
+  function parseTerm(){var v=parseFactor();while(peek()==="*"||peek()==="/"||peek()==="%"){var op=tokens[pos++];var r=parseFactor();v=op==="*"?v*r:op==="/"?v/r:v%r;}return v;}
+  function parseFactor(){var v=parseAtom();if(peek()==="^"){pos++;v=Math.pow(v,parseFactor());}return v;}
+  function parseAtom(){
+    var t=tokens[pos++];
+    if(t==="("){var v=parseExpr();if(tokens[pos]===")")pos++;return v;}
+    if(t==="-")return -parseAtom();
+    if(t==="+")return parseAtom();
+    if(/^sqrt$/i.test(t)){var v2=parseAtom();return Math.sqrt(v2);}
+    if(/^pi$/i.test(t))return Math.PI;
+    var n=parseFloat(t);return isNaN(n)?NaN:n;
+  }
+  var out=parseExpr();
+  if(pos<tokens.length||out===null||isNaN(out)||!isFinite(out))return null;
+  return Math.round(out*1e10)/1e10;
+}
+var CAPITALS={france:"Paris",india:"New Delhi",japan:"Tokyo",china:"Beijing",usa:"Washington, D.C.","united states":"Washington, D.C.",america:"Washington, D.C.",uk:"London","united kingdom":"London",england:"London",germany:"Berlin",italy:"Rome",spain:"Madrid",canada:"Ottawa",australia:"Canberra",russia:"Moscow",brazil:"Brasilia",pakistan:"Islamabad",bangladesh:"Dhaka",nepal:"Kathmandu","sri lanka":"Colombo",uae:"Abu Dhabi",dubai:"Dubai (a city in the UAE, whose capital is Abu Dhabi)",singapore:"Singapore",thailand:"Bangkok",indonesia:"Jakarta",malaysia:"Kuala Lumpur","south korea":"Seoul",korea:"Seoul",egypt:"Cairo","south africa":"Pretoria","new zealand":"Wellington",switzerland:"Bern",netherlands:"Amsterdam",sweden:"Stockholm",norway:"Oslo",portugal:"Lisbon",greece:"Athens",turkey:"Ankara",iran:"Tehran",iraq:"Baghdad",afghanistan:"Kabul",bhutan:"Thimphu",myanmar:"Naypyidaw",vietnam:"Hanoi",philippines:"Manila",mexico:"Mexico City",argentina:"Buenos Aires",chile:"Santiago",peru:"Lima",nigeria:"Abuja",kenya:"Nairobi",ireland:"Dublin",iceland:"Reykjavik",finland:"Helsinki",denmark:"Copenhagen",poland:"Warsaw",ukraine:"Kyiv",israel:"Jerusalem","saudi arabia":"Riyadh",qatar:"Doha",kuwait:"Kuwait City",oman:"Muscat"};
+var FULLFORMS={cpu:"Central Processing Unit",ram:"Random Access Memory",rom:"Read-Only Memory",html:"HyperText Markup Language",css:"Cascading Style Sheets",sql:"Structured Query Language",api:"Application Programming Interface",ai:"Artificial Intelligence",ml:"Machine Learning",mca:"Master of Computer Applications",bcs:"Bachelor of Computer Science",http:"HyperText Transfer Protocol",https:"HyperText Transfer Protocol Secure",url:"Uniform Resource Locator",json:"JavaScript Object Notation",xml:"eXtensible Markup Language",dsa:"Data Structures and Algorithms",oop:"Object-Oriented Programming",jvm:"Java Virtual Machine",jdk:"Java Development Kit",jre:"Java Runtime Environment",jwt:"JSON Web Token",orm:"Object-Relational Mapping",crud:"Create, Read, Update, Delete",ui:"User Interface",ux:"User Experience",os:"Operating System",ip:"Internet Protocol",dns:"Domain Name System",usb:"Universal Serial Bus",pdf:"Portable Document Format",iot:"Internet of Things",aws:"Amazon Web Services",gcp:"Google Cloud Platform",ci:"Continuous Integration",cd:"Continuous Delivery/Deployment",mvc:"Model-View-Controller",rest:"Representational State Transfer",soap:"Simple Object Access Protocol",ajax:"Asynchronous JavaScript and XML",dom:"Document Object Model",sql2:"Structured Query Language",dbms:"Database Management System",lan:"Local Area Network",wan:"Wide Area Network",vpn:"Virtual Private Network",otp:"One-Time Password",atm:"Automated Teller Machine",gps:"Global Positioning System"};
+var CONCEPTS={
+"rest api":"A <span class=\"ac\">REST API</span> is a way for software to talk over HTTP using simple rules: URLs name the resources (like /users/5), and verbs say what to do — GET reads, POST creates, PUT updates, DELETE removes. It is the backbone of most web backends, including Rushikesh's Spring Boot work.",
+"api":"An <span class=\"ac\">API</span> (Application Programming Interface) is a contract that lets two programs talk: one asks in an agreed format, the other answers. Like a waiter between you and the kitchen — you never enter the kitchen, you order from the menu.",
+"java":"<span class=\"ac\">Java</span> is a popular programming language known for 'write once, run anywhere' — code compiles to bytecode that runs on the JVM on any machine. It powers huge backend systems, Android apps and enterprise software. It is Rushikesh's main language.",
+"spring boot":"<span class=\"ac\">Spring Boot</span> is a Java framework that makes building backends fast: it auto-configures the server, database and security so you write business logic instead of boilerplate. Rushikesh builds his REST APIs with it.",
+"spring":"<span class=\"ac\">Spring</span> is the big Java ecosystem for backend development; Spring Boot is its fast-start version, and Spring AI adds AI features. Rushikesh's core stack.",
+"database":"A <span class=\"ac\">database</span> is organised storage for data — like a smart, searchable set of tables or documents. SQL databases (MySQL, PostgreSQL) use tables; NoSQL ones (MongoDB) use flexible documents. Rushikesh uses both.",
+"sql vs nosql":"<span class=\"ac\">SQL</span> databases store data in fixed tables with relationships — great when structure matters (banking, bookings). <span class=\"ac\">NoSQL</span> stores flexible documents — great when data shape changes often (feeds, profiles). Rushikesh uses MySQL/PostgreSQL for the first, MongoDB for the second.",
+"nosql":"<span class=\"ac\">NoSQL</span> databases store data as flexible documents instead of fixed tables — MongoDB is the famous one. Good when data shape evolves, like Roamly's travel posts.",
+"dsa":"<span class=\"ac\">DSA</span> means Data Structures and Algorithms — how you organise data (arrays, hashmaps, trees) and the steps to solve problems efficiently. It is the main filter in developer interviews, which is why Rushikesh practises it daily.",
+"oop":"<span class=\"ac\">OOP</span> (Object-Oriented Programming) organises code into objects that bundle data with behaviour, using four ideas: encapsulation, inheritance, polymorphism and abstraction. Java is built around it.",
+"jvm":"The <span class=\"ac\">JVM</span> (Java Virtual Machine) runs compiled Java bytecode on any operating system, handling memory and garbage collection. It is why Java is 'write once, run anywhere'.",
+"git":"<span class=\"ac\">Git</span> is version control: it tracks every change to code, lets teams work in branches, and makes it safe to experiment. GitHub hosts Git repos online — Rushikesh's code lives there.",
+"github":"<span class=\"ac\">GitHub</span> is where developers host Git repositories, review each other's code through Pull Requests, and contribute to open source. Rushikesh's profile is "+L.github+".",
+"html":"<span class=\"ac\">HTML</span> structures web pages — headings, paragraphs, links, buttons. CSS styles them, JavaScript makes them interactive. This very page is one HTML file.",
+"css":"<span class=\"ac\">CSS</span> styles web pages: colours, layout, spacing, animation. HTML is the skeleton, CSS is the clothes, JavaScript is the movement.",
+"javascript":"<span class=\"ac\">JavaScript</span> is the language of the web browser — it makes pages interactive — and with Node.js it also runs servers. This agent is written in it.",
+"ai":"<span class=\"ac\">AI</span> (Artificial Intelligence) is software that performs tasks needing human-like intelligence: understanding language, recognising images, making decisions. Rushikesh is doing an MCA in AI and learning to add it to Java backends.",
+"machine learning":"<span class=\"ac\">Machine Learning</span> is AI that learns patterns from data instead of following fixed rules — show it thousands of examples and it generalises. It powers recommendations, spam filters and chatbots.",
+"ml":"<span class=\"ac\">ML</span> (Machine Learning) is AI that learns patterns from data instead of fixed rules — recommendations, spam filters and chatbots all use it.",
+"cloud":"<span class=\"ac\">Cloud</span> computing means renting servers and services over the internet instead of owning machines — AWS, Azure and Google Cloud are the big three. Roamly's backend runs on cloud hosting (Render).",
+"docker":"<span class=\"ac\">Docker</span> packages an app with everything it needs into a container that runs the same everywhere — 'works on my machine' becomes 'works everywhere'. It is not in Rushikesh's core stack yet; he is honest about that.",
+"kubernetes":"<span class=\"ac\">Kubernetes</span> orchestrates many Docker containers across servers: scaling, restarting and balancing them automatically. Powerful, and usually a DevOps team's job.",
+"frontend":"<span class=\"ac\">Frontend</span> is what users see and tap: screens, buttons, layout — HTML, CSS, JavaScript, React, Flutter. Rushikesh does it, but backend is his home.",
+"backend":"<span class=\"ac\">Backend</span> is the server side users never see: APIs, databases, auth, business logic. It is Rushikesh's speciality — Java and Spring Boot.",
+"full stack":"<span class=\"ac\">Full stack</span> means building both frontend (what users see) and backend (server, database, logic). Rushikesh is backend-first with real full-stack builds like TicketHub.",
+"json":"<span class=\"ac\">JSON</span> is a simple text format for data — keys and values in curly braces. APIs use it to exchange information; the typing panel above this terminal is JSON.",
+"http":"<span class=\"ac\">HTTP</span> is the protocol browsers and servers use to talk: requests go out (GET, POST), responses come back with status codes like 200 OK or 404 Not Found.",
+"status code":"<span class=\"ac\">HTTP status codes</span> summarise a response: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Server Error. This site's design is built around them.",
+"404":"<span class=\"ac\">404</span> means Not Found — the server understood the request but that page or resource does not exist.",
+"algorithm":"An <span class=\"ac\">algorithm</span> is a step-by-step recipe for solving a problem — sorting a list, finding the shortest route. Good algorithms are correct and fast, even on huge data.",
+"recursion":"<span class=\"ac\">Recursion</span> is when a function calls itself on a smaller piece of the problem until it reaches a simple base case — like Russian dolls, or exploring folders inside folders.",
+"microservices":"<span class=\"ac\">Microservices</span> split one big application into small independent services that talk over APIs — easier to scale and deploy separately, harder to coordinate. The opposite is a monolith.",
+"compiler":"A <span class=\"ac\">compiler</span> translates human-written code into machine-executable form before running — Java compiles to bytecode for the JVM. Interpreters translate line by line while running.",
+"variable":"A <span class=\"ac\">variable</span> is a named box that holds a value in a program — like score = 10. The name stays, the value can change.",
+"loop":"A <span class=\"ac\">loop</span> repeats a block of code — for, while — until a condition says stop. It is how programs process lists and retry work.",
+"array":"An <span class=\"ac\">array</span> is an ordered list of items stored together, accessed by index starting at 0. The most basic data structure, and a daily DSA topic.",
+"hashmap":"A <span class=\"ac\">HashMap</span> stores key-value pairs and finds values by key in near-constant time — like a dictionary. It solves a huge share of interview problems.",
+"blockchain":"<span class=\"ac\">Blockchain</span> is a shared, append-only ledger: records are grouped in blocks, each linked to the previous, so history is hard to tamper with. Cryptocurrencies are its famous use.",
+"cyber security":"<span class=\"ac\">Cyber security</span> protects systems and data from attacks — authentication, encryption, secure coding, and thinking like an attacker before they do.",
+"data science":"<span class=\"ac\">Data Science</span> extracts insight from data using statistics, programming and machine learning — cleaning data, finding patterns, building models and explaining them."
+};
+function generalAnswer(raw){
+  var q=raw.toLowerCase().trim().replace(/\s+/g," ");
+  var plain=q.replace(/[?.!]+$/,"");
+  if(pendingRiddle&&/^(answer|tell me|what is it|i give up|give up|reveal)$/.test(plain)){
+    var a=pendingRiddle;pendingRiddle="";return a;
+  }
+  /* live data: honest limit, never invent */
+  if(/weather|temperature today|news today|latest news|stock price|share price|match score|who won|live score|bitcoin price|cricket score/.test(q)){
+    return 'Honest answer: I live inside this single page with no internet connection of my own, so I cannot check live data like weather, news or scores — and I will not invent it. A quick search will have the current answer. Meanwhile, I can answer almost anything about Rushikesh, plus maths, tech concepts and general knowledge.';
+  }
+  /* maths */
+  var pct=q.match(/(\d+\.?\d*)\s*%\s*of\s*(\d+\.?\d*)/);
+  if(pct)return '<span class="ac">'+pct[1]+'% of '+pct[2]+' = '+(Math.round(parseFloat(pct[1])/100*parseFloat(pct[2])*1e10)/1e10)+'</span>. Maths is one of my party tricks — try me with a harder one.';
+  var sq=q.match(/sqrt\s*\(?\s*(\d+\.?\d*)\s*\)?|square root of\s*(\d+\.?\d*)/);
+  if(sq){var n=parseFloat(sq[1]||sq[2]);return '<span class="ac">√'+n+' = '+(Math.round(Math.sqrt(n)*1e10)/1e10)+'</span>.';}
+  var expr=null;
+  var m1=q.match(/^(?:what is|calculate|compute|solve|evaluate)?\s*([\d\s+\-*\/%^().]+)$/);
+  if(m1&&/[\d]/.test(m1[1])&&/[+\-*\/%^]/.test(m1[1]))expr=m1[1];
+  if(expr){var v=evalMath(expr);if(v!==null)return '<span class="ac">'+esc(expr.trim())+' = '+v+'</span>. Anything else — maths, tech, or about Rushikesh?';}
+  /* conversions */
+  var conv=q.match(/(\d+\.?\d*)\s*(km|kilometres?|kilometers?|miles?|kg|kilograms?|pounds?|lbs?|celsius|fahrenheit|metres?|meters?|feet|foot|inches|inch|litres?|liters?|gallons?)\s*(?:to|in)\s*(km|kilometres?|kilometers?|miles?|kg|kilograms?|pounds?|lbs?|celsius|fahrenheit|metres?|meters?|feet|foot|inches|inch|litres?|liters?|gallons?)/);
+  if(conv){
+    var val=parseFloat(conv[1]),from=conv[2],to=conv[3],out=null,label="";
+    function norm(u){return /km|kilo.*met/.test(u)?"km":/mile/.test(u)?"mi":/kg|kilogram/.test(u)?"kg":/pound|lb/.test(u)?"lb":/celsius/.test(u)?"c":/fahrenheit/.test(u)?"f":/metre|meter/.test(u)?"m":/feet|foot/.test(u)?"ft":/inch/.test(u)?"in":/litre|liter/.test(u)?"l":"gal";}
+    var F=norm(from),T=norm(to);
+    var table={"km>mi":[0.621371,"miles"],"mi>km":[1.60934,"km"],"kg>lb":[2.20462,"pounds"],"lb>kg":[0.453592,"kg"],"m>ft":[3.28084,"feet"],"ft>m":[0.3048,"metres"],"in>ft":[1/12,"feet"],"ft>in":[12,"inches"],"l>gal":[0.264172,"gallons"],"gal>l":[3.78541,"litres"]};
+    if(F==="c"&&T==="f"){out=val*9/5+32;label="°F";}
+    else if(F==="f"&&T==="c"){out=(val-32)*5/9;label="°C";}
+    else if(table[F+">"+T]){out=val*table[F+">"+T][0];label=table[F+">"+T][1];}
+    if(out!==null)return '<span class="ac">'+val+' '+esc(from)+' = '+(Math.round(out*1000)/1000)+' '+label+'</span>.';
+  }
+  /* capitals */
+  var cap=q.match(/capital of ([a-z ]+?)(?:\?|$)/);
+  if(cap){var country=cap[1].trim();
+    if(CAPITALS[country])return 'The capital of <span class="ac">'+esc(country.replace(/\b\w/g,function(x){return x.toUpperCase();}))+'</span> is <span class="ac">'+CAPITALS[country]+'</span>.';
+    return 'I do not have that capital in my built-in list, and I would rather say so than guess. I know most major countries — try France, Japan or India. Or ask me about Rushikesh, him I know completely.';
+  }
+  /* full forms */
+  var ff=q.match(/full form of ([a-z0-9+#.]+)/)||q.match(/what does ([a-z0-9+#.]+) stand for/);
+  if(ff){var key=ff[1].replace(/\.$/,"");
+    if(FULLFORMS[key])return '<span class="ac">'+esc(key.toUpperCase())+'</span> stands for <span class="ac">'+FULLFORMS[key]+'</span>.';
+    return 'I do not have the full form of "'+esc(key)+'" in my list yet. I know CPU, API, SQL, HTML, MCA and many more — try one of those.';
+  }
+  /* inventors / creators */
+  if(/who (invented|created|founded|made) (java|the java)/.test(q))return 'Java was created by <span class="ac">James Gosling</span> and his team at Sun Microsystems in the mid-1990s — originally for interactive TV, it became the backbone of enterprise backends.';
+  if(/who (invented|created|founded|made) (the )?(internet|web|world wide web)/.test(q))return 'The World Wide Web was invented by <span class="ac">Tim Berners-Lee</span> at CERN in 1989 — he also created the first browser and gave the web away free.';
+  if(/who (invented|created|founded|made) (python)/.test(q))return 'Python was created by <span class="ac">Guido van Rossum</span> in 1991, named after Monty Python.';
+  if(/who (invented|created|founded|made) (linux)/.test(q))return 'Linux was created by <span class="ac">Linus Torvalds</span> in 1991 — he also created Git, which every developer now uses daily.';
+  if(/who (founded|created|started) (google)/.test(q))return 'Google was founded by <span class="ac">Larry Page and Sergey Brin</span> in 1998, while they were PhD students at Stanford.';
+  if(/who (founded|created|started) (microsoft)/.test(q))return 'Microsoft was founded by <span class="ac">Bill Gates and Paul Allen</span> in 1975.';
+  if(/who (founded|created|started) (apple)/.test(q))return 'Apple was founded by <span class="ac">Steve Jobs, Steve Wozniak and Ronald Wayne</span> in 1976.';
+  /* date / time / days */
+  if(/what (day|date) is (it|today)|today'?s date|current date/.test(q))return 'Today is <span class="ac">'+esc(new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span> — from your device clock, so it is exactly right where you are.';
+  if(/what time is it|current time/.test(q))return 'It is <span class="ac">'+esc(new Date().toLocaleTimeString())+'</span> where you are. Perfect time to look at a Java developer\'s portfolio, if I may say so.';
+  if(/how many days (in|are there in) (a )?(year|week|month)/.test(q))return /week/.test(q)?'There are <span class="ac">7 days</span> in a week.':/month/.test(q)?'Months have <span class="ac">28 to 31 days</span> — February is the short one, 29 in a leap year.':'A year has <span class="ac">365 days</span>, or 366 in a leap year.';
+  /* career / study advice */
+  if(/how (to|do i|can i) learn java|learn java|java roadmap/.test(q))return 'A practical Java path: <span class="ac">1)</span> core Java — variables, loops, OOP, collections. <span class="ac">2)</span> DSA daily, even 30 minutes. <span class="ac">3)</span> SQL + a database. <span class="ac">4)</span> Spring Boot — build REST APIs with a real project. <span class="ac">5)</span> Git and deployment. That is exactly the road Rushikesh took — his projects are the proof.';
+  if(/interview tips|prepare for interview|interview preparation|crack interview/.test(q))return 'Interview basics that work: <span class="ac">DSA + core language + SQL</span> are the gate, so practise daily. Know your projects deeply — every decision, every trade-off. Explain your thinking out loud while solving. And prepare two honest questions for the interviewer.';
+  if(/resume tips|good resume|improve.*resume|make.*resume/.test(q))return 'Resume rules: one page, strongest projects first with links, skills you can actually defend in an interview, numbers where true, no skill you cannot explain. Recruiters scan in seconds — make the first screen count, like this portfolio tries to.';
+  if(/dsa roadmap|learn dsa|start dsa/.test(q))return 'DSA order that works: arrays → strings → hashmap → two pointers → sliding window → stack/queue → linked list → trees → graphs → DP. One problem daily beats ten on Sunday. Rushikesh keeps his practice in a public repo — <span class="ac">open dsa</span> to see it.';
+  if(/how to (get|find) (a )?job|job search|fresher job/.test(q))return 'For a fresher job: build 2–3 real projects (one live if possible), keep DSA + SQL sharp, make GitHub and LinkedIn tell the same story, and apply consistently to roles matching your stack. That is the exact playbook behind this site.';
+  /* fun */
+  if(/flip a coin|coin flip|toss/.test(q))return 'Flipping… it is <span class="ac">'+(Math.random()<0.5?"Heads":"Tails")+'</span>! Fair coin, honest agent.';
+  if(/roll (a )?dice|dice roll/.test(q))return 'Rolling… you got a <span class="ac">'+(1+Math.floor(Math.random()*6))+'</span>.';
+  var rnd=q.match(/random number(?: between (\d+) and (\d+))?/);
+  if(rnd){var lo=rnd[1]?parseInt(rnd[1],10):1,hi=rnd[2]?parseInt(rnd[2],10):100;if(hi<lo){var tmp=lo;lo=hi;hi=tmp;}return 'Your random number between '+lo+' and '+hi+': <span class="ac">'+(lo+Math.floor(Math.random()*(hi-lo+1)))+'</span>.';}
+  var choice=q.match(/^(.+?)\s+or\s+(.+?)\??$/);
+  if(choice&&plain.split(" ").length<=6&&!/hire|job/.test(q))return 'Between '+esc(choice[1])+' and '+esc(choice[2])+', I choose… <span class="ac">'+esc(Math.random()<0.5?choice[1]:choice[2])+'</span>. No take-backs.';
+  if(/motivat|quote|inspire/.test(q))return pick("quote",[
+    '"First, solve the problem. Then, write the code." — John Johnson. Rushikesh tries to live by that one.',
+    '"Programs must be written for people to read, and only incidentally for machines to execute." — Harold Abelson.',
+    '"The best error message is the one that never shows up." — Thomas Fuchs. Backend developers nod quietly.']);
+  if(/riddle/.test(q)){
+    var r=pick("riddle",[
+      ["I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?","The answer was: <span class=\"ac\">an echo</span>."],
+      ["The more of me you take, the more you leave behind. What am I?","The answer was: <span class=\"ac\">footsteps</span>."],
+      ["I have keys but open no locks, space but no room. What am I?","The answer was: <span class=\"ac\">a keyboard</span> — fitting, since you are using one to talk to me."]]);
+    pendingRiddle=r[1];
+    return 'Here is one: '+r[0]+' Say <span class="ac">answer</span> when you want me to reveal it.';
+  }
+  /* tech concepts (skip when clearly about Rishi) */
+  if(!/\b(his|him|he|rishi|rushikesh)\b/.test(q)){
+    var concept=null,clen=0;
+    Object.keys(CONCEPTS).forEach(function(k){
+      if((q.indexOf("what is "+k)>-1||q.indexOf("what's "+k)>-1||q.indexOf("explain "+k)>-1||q.indexOf("define "+k)>-1||q.indexOf("meaning of "+k)>-1||plain===k)&&k.length>clen){concept=CONCEPTS[k];clen=k.length;}
+    });
+    if(concept)return concept;
+  }
+  return null;
+}
 function answerFor(raw){
   var q=" "+raw.toLowerCase().replace(/[^a-z0-9+#. ]+/g," ").replace(/\s+/g," ")+" ";
   var conv=convo(q);if(conv)return conv;
+  var gen=generalAnswer(raw);if(gen)return gen;
   var best=null,bestScore=0;
   KB.forEach(function(it){var s=0;it.k.forEach(function(k){if(q.indexOf(" "+k+" ")>-1)s+=k.split(" ").length*3+(k.length>7?2:0);});if(s>bestScore){bestScore=s;best=it;}});
   var tech=null,techName="";
@@ -632,10 +792,11 @@ function answerFor(raw){
   if(tech&&(asksTech||bestScore<6))return fact(tech,q);
   if(best)return fact(best.a,q);
   if(tech)return fact(tech,q);
+  var topic=raw.trim().replace(/[?.!]+$/,"");
   return pick("unknown",[
-    'Hmm, that one is outside what I know — I only really know Rushikesh. Ask me about his <span class="ac">skills</span>, <span class="ac">projects</span> (Roamly is live), <span class="ac">education</span>, or <span class="ac">why hire him</span>. For anything else, he is reachable at '+L.email+'.',
-    'I did not quite catch that, sorry. My whole world is Rushikesh\'s profile — his work, studies, availability and contact details. Try one of those, or email him directly: '+L.email+'.',
-    'That is beyond my little brain, I am afraid. I can tell you about his <span class="ac">projects</span>, <span class="ac">skills</span>, <span class="ac">experience</span> or <span class="ac">education</span> though — which sounds good?']);
+    'I want to answer that, but "'+esc(topic)+'" is outside what I have built in. I am strong on: <span class="ac">Rushikesh</span> (skills, projects, hiring), <span class="ac">maths</span> (try 25*4+10), <span class="ac">tech concepts</span> (what is REST API?), <span class="ac">general knowledge</span> (capitals, full forms) and <span class="ac">career advice</span>. Rephrase it one of those ways and I will nail it.',
+    'Hmm, I do not have a built-in answer for "'+esc(topic)+'" yet, and I will not make one up. Try asking it differently — or ask about his <span class="ac">projects</span>, a <span class="ac">tech concept</span>, or type <span class="ac">help</span> to see everything I can do. For anything personal, he is at '+L.email+'.',
+    'That one is beyond my built-in knowledge, sorry. Closest things I can do: explain <span class="ac">tech concepts</span>, solve <span class="ac">maths</span>, convert <span class="ac">units</span>, share <span class="ac">career tips</span>, or tell you everything about <span class="ac">Rushikesh</span>. Which sounds good?']);
 }
 var busy=false,queue=[];
 function streamAnswer(html,done){
@@ -650,32 +811,282 @@ function streamAnswer(html,done){
     if(i<tokens.length)setTimeout(step,26);else done();
   })();
 }
+/* ================= rishi-agent CMD shell =================
+   A real little shell inside the page: commands perform actions
+   (cd scrolls, open opens, grep searches his real skill list),
+   and anything that is not a command goes to the Q&A agent. */
+var cwd="~",hist=[],histIdx=-1,histDraft="";
+var SECTIONS={about:"about",skills:"skills",work:"work",projects:"work",journey:"journey",hire:"hire",contact:"hire",home:"top","~":"top"};
+var SKILLS=["Java","Spring Boot","Hibernate","JPA","REST APIs","JWT","MySQL","MongoDB","PostgreSQL","SQL","Prisma","Flutter","Node.js","Express","TypeScript","React","C#","ASP.NET Core","Bootstrap","Git","Maven","Spring AI (learning)"];
+var LINKS={roamly:"https://roamly-backend-58w4.onrender.com/",github:"https://github.com/rushi0n",linkedin:"https://www.linkedin.com/in/rushikesh-kushare-781375312/",portfolio:"https://rushi.is-a.dev/",pr:"https://github.com/nicolasmondain/adorno/pull/107",dsa:"https://github.com/rushi0n/dsa-java",email:"mailto:rushikushare99@gmail.com"};
+var CMDS=["help","man","whoami","pwd","ls","cd","cat","clear","history","echo","date","time","uptime","status","ping","neofetch","tree","grep","open","hire","resume","contact","skills","projects","exit","quit","sudo"];
+function promptStr(){return "you@rishi:"+cwd+"$";}
+function setPrompt(){var el=document.getElementById("termprompt");if(el)el.textContent=promptStr();}
+function echoCmd(c){tprint('<span class="cmd">'+esc(promptStr())+' '+esc(c)+'</span>');}
+function out(html){return tprint('<span class="ans">'+html+'</span>');}
+function preOut(text){return tprint('<span class="ans pre">'+text+'</span>');}
+function scrollToId(id){var el=document.getElementById(id);if(el){el.scrollIntoView({behavior:reduced?"auto":"smooth"});logReq("GET","/"+id,"200 OK");}}
+function uptimeStr(){var s2=Math.floor((Date.now()-up0)/1000),m=Math.floor(s2/60);return m+" min "+(s2%60)+" sec";}
+function levenshtein(a,b){var m=[];for(var i=0;i<=b.length;i++)m[i]=[i];for(var j=0;j<=a.length;j++)m[0][j]=j;for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[j-1]===b[i-1]?0:1));return m[b.length][a.length];}
+function closest(cmd){var best="",bd=99;CMDS.forEach(function(c){var d=levenshtein(cmd,c);if(d<bd){bd=d;best=c;}});return bd<=2?best:"";}
+var CAT={
+ about:'<span class="ac">Rushikesh Kushare</span> — Java Backend Developer, Vadodara. Spring Boot REST APIs, MySQL/MongoDB. MCA in AI @ Parul University. Co-authored research on intelligent notification prioritisation. Status: <span class="gr">open_to_work</span>.',
+ skills:'core:    <span class="ac">Java · Spring Boot · Hibernate/JPA · REST APIs · JWT</span>\ndata:    MySQL · MongoDB · PostgreSQL · SQL · Prisma\nalso:    Flutter · Node.js/Express · TypeScript · React · C#/ASP.NET Core\ntools:   Git · Maven\nlearning: Spring AI',
+ projects:'<span class="gr">01 roamly</span>     live travel platform — Flutter + Node.js + MongoDB  [open roamly]\n02 playhub    campus sports — ASP.NET Core MVC · C#\n03 tickethub  atomic ticket booking — TypeScript · PostgreSQL · 53 tests\n04 research   intelligent notification prioritisation (co-authored)\n05 oss        adorno spring preset PR #107 — in review  [open pr]',
+ work:'<span class="gr">01 roamly</span>     live travel platform — Flutter + Node.js + MongoDB  [open roamly]\n02 playhub    campus sports — ASP.NET Core MVC · C#\n03 tickethub  atomic ticket booking — TypeScript · PostgreSQL · 53 tests\n04 research   intelligent notification prioritisation (co-authored)\n05 oss        adorno spring preset PR #107 — in review  [open pr]',
+ journey:'2022–2025  BCS, Savitribai Phule Pune University (CGPI 7.36)\n2025–now   MCA in AI, Parul University (in progress)\n2026       AI Development Intern (Feb–Apr, remote)\nnow        open to Java/backend intern &amp; fresher roles',
+ hire:'POST /hire-me — role: Java Backend Developer · status: <span class="gr">open_to_work</span>\nemail:    '+L.email+'\ngithub:   '+L.github+'\nlinkedin: '+L.linkedin,
+ contact:'email:    '+L.email+'\ngithub:   '+L.github+'\nlinkedin: '+L.linkedin+'\nlocation: Vadodara, Gujarat · open to Pune/Ahmedabad/Surat/remote'
+};
+function helpText(){
+  return 'commands:\n'+
+  '  <span class="ac">ls</span> [projects|skills]   list sections / projects / skills\n'+
+  '  <span class="ac">cd</span> &lt;section&gt;          go to about|skills|work|journey|hire (cd .. = home)\n'+
+  '  <span class="ac">cat</span> &lt;section&gt;         print about|skills|projects|journey|contact\n'+
+  '  <span class="ac">grep</span> &lt;skill&gt;          check if Rishi knows a skill\n'+
+  '  <span class="ac">open</span> &lt;target&gt;         roamly|github|linkedin|portfolio|pr|dsa|email\n'+
+  '  <span class="ac">neofetch</span> · <span class="ac">tree</span> · <span class="ac">status</span> · <span class="ac">ping rushi</span>\n'+
+  '  <span class="ac">whoami</span> · <span class="ac">pwd</span> · <span class="ac">echo</span> &lt;text&gt; · <span class="ac">date</span> · <span class="ac">uptime</span>\n'+
+  '  <span class="ac">history</span> (↑/↓ recall) · <span class="ac">clear</span> (Ctrl+L) · <span class="ac">hire</span> · <span class="ac">resume</span>\n'+
+  'or just ask a question: <span class="ac">why hire him?</span> · <span class="ac">best project?</span> · <span class="ac">does he know Docker?</span>';
+}
+/* --- normal-agent context: topic memory, visitor name, chat+action --- */
+var lastTopic="",lastLink="",visitorName="";
+function detectTopic(q){
+  q=q.toLowerCase();
+  if(/roamly/.test(q))return "roamly";
+  if(/playhub/.test(q))return "playhub";
+  if(/tickethub|ticket/.test(q))return "tickethub";
+  if(/skill|stack|technolog|database|language/.test(q))return "skills";
+  if(/education|college|degree|mca|study/.test(q))return "education";
+  if(/hire|job|role|available/.test(q))return "hire";
+  if(/contact|email|reach|linkedin|github/.test(q))return "contact";
+  if(/project|built|work/.test(q))return "projects";
+  if(/research|paper|notification/.test(q))return "research";
+  if(/open source|adorno|pull request/.test(q))return "oss";
+  return lastTopic;
+}
+function namePrefix(){return visitorName?esc(visitorName)+", ":"";}
+var MORE={
+ roamly:'More on <span class="ac">Roamly</span>: travellers share trips and discover places; Flutter app, Node.js/Express API, MongoDB, JWT auth — and it is live, so you can judge it yourself. Say <span class="ac">open it</span> and I will take you there.',
+ playhub:'More on <span class="ac">PlayHub PU</span>: ground booking, tournaments and equipment management for Parul University students, in ASP.NET Core MVC with C# and Bootstrap. Say <span class="ac">open github</span> to see the code.',
+ tickethub:'More on <span class="ac">TicketHub</span>: atomic seat booking so the last seat can never be sold twice, cancel-exactly-once logic, admin events, JWT roles — 53 tests passing. TypeScript, Express, Prisma, PostgreSQL, React.',
+ skills:'Going deeper: his day-to-day is <span class="ac">Java + Spring Boot + REST APIs</span> with Hibernate/JPA over MySQL, MongoDB on Roamly, PostgreSQL on TicketHub. Ask <span class="ac">grep &lt;skill&gt;</span> to check any tool, or <span class="ac">cd skills</span> to see the full list.',
+ education:'More detail: MCA in AI at Parul University is in progress (started Aug 2025); his BCS is from Savitribai Phule Pune University, 2022–2025, CGPI 7.36. The AI specialisation is why Java + AI is his direction.',
+ hire:'To move forward: email '+L.email+' with the role and he will reply with his resume. He is open to Java/backend intern and fresher roles — Pune, Ahmedabad, Vadodara, Surat or remote.',
+ contact:'Fastest is email: '+L.email+'. He is also on '+L.linkedin+' and '+L.github+'. Say <span class="ac">open email</span> and I will start a message for you.',
+ projects:'The three builds: <span class="gr">Roamly</span> (live), PlayHub PU, TicketHub — plus co-authored research and an open-source PR in review. Say <span class="ac">cd work</span> to browse them, or name one and I will explain it.',
+ research:'The paper is on <span class="ac">intelligent notification prioritisation</span> — deciding which notifications deserve attention — co-authored at Parul University with Niraj Pawar, Vatsal Vyas and Prof. Payal Parekh.',
+ oss:'His first open-source PR adds a Java/Spring preset to the adorno tool — <a href="https://github.com/nicolasmondain/adorno/pull/107" target="_blank" rel="noopener">PR #107</a>, in maintainer review. Say <span class="ac">open pr</span> to view it.'
+};
+function contextIntent(raw){
+  var c=raw.trim(),q=c.toLowerCase().replace(/[?.!]+$/,"");
+  var m=c.match(/^(?:hi|hello|hey)?[,\s]*(?:my name is|i am|i'm|this is)\s+([A-Za-z][A-Za-z .'-]{0,30})$/i);
+  if(m&&!/^(a|an|the|looking|interested|here|from|not)\b/i.test(m[1].trim())){
+    visitorName=m[1].trim().replace(/\b\w/g,function(x){return x.toUpperCase();});
+    echoCmd(c);
+    out('Nice to meet you, <span class="ac">'+esc(visitorName)+'</span>! I will remember that while you are here. What would you like to know about Rushikesh — his projects, skills, or why he would be a good hire?');
+    return true;
+  }
+  if(/^(who am i|what is my name|do you know my name)$/.test(q)){
+    echoCmd(c);
+    out(visitorName?'You are <span class="ac">'+esc(visitorName)+'</span> — you told me earlier. I have a good memory for a small agent.':'You have not told me your name yet. Say <span class="ac">my name is …</span> and I will remember it.');
+    return true;
+  }
+  var openIt=/^(open it|show it|show me|show me it|open that|show that|take me there|open the link|yes open it)$/.test(q);
+  var showBest=/show me (his |the )?best project|show (his |the )?best project/.test(q);
+  if(showBest){
+    echoCmd(c);lastTopic="roamly";lastLink="roamly";cwd="~/work";setPrompt();scrollToId("work");
+    out(namePrefix()+'his best project is <span class="gr">Roamly</span> — live travel platform, Flutter + Node.js + MongoDB. I have scrolled you to /work; say <span class="ac">open it</span> to open the live demo, or ask me anything about it.');
+    return true;
+  }
+  if(openIt){
+    echoCmd(c);
+    var target=lastLink||(lastTopic==="roamly"?"roamly":lastTopic==="oss"?"pr":lastTopic==="contact"?"email":"");
+    if(target&&LINKS[target]){
+      out('Opening <span class="ac">'+esc(target)+'</span> for you ↗');
+      if(target==="email")window.location.href=LINKS[target];else window.open(LINKS[target],"_blank","noopener");
+      logReq("OPEN","/"+target,"200 OK");
+    }else{
+      out('Happy to — open what exactly? <span class="ac">open roamly</span> (live demo), <span class="ac">open github</span>, <span class="ac">open linkedin</span>, or <span class="ac">open pr</span>?');
+    }
+    return true;
+  }
+  var take=q.match(/^(?:take me to|go to|show me|open|scroll to)\s+(?:the\s+)?(about|skills|work|projects|journey|hire|contact|home)(?:\s+section)?$/);
+  if(take){shell("cd "+take[1]);return true;}
+  var openNamed=q.match(/^(?:open|show me)\s+(?:his\s+)?(roamly|github|linkedin|portfolio|pr|dsa|email)$/);
+  if(openNamed){shell("open "+openNamed[1]);return true;}
+  if(/^(tell me more|more|more details|go on|continue|and then|what else)$/.test(q)){
+    echoCmd(c);
+    if(lastTopic&&MORE[lastTopic])out(namePrefix()+MORE[lastTopic]);
+    else out('More about what? I can go deeper on <span class="ac">Roamly</span>, his <span class="ac">skills</span>, <span class="ac">education</span>, or <span class="ac">why hire him</span> — pick one.');
+    return true;
+  }
+  var follow=q.match(/^(?:and\s+|what about\s+|how about\s+)(.+)$/);
+  if(follow&&lastTopic){
+    var sub=follow[1];
+    if(/database|db|data/.test(sub)&&lastTopic==="skills"){
+      echoCmd(c);
+      out(namePrefix()+'databases: <span class="ac">MySQL</span> is core to his Java work, <span class="ac">MongoDB</span> runs Roamly, and <span class="ac">PostgreSQL</span> with Prisma powers TicketHub. SQL included, of course. Want me to <span class="ac">cd skills</span> for the full list?');
+      return true;
+    }
+    if(/frontend|front end|ui/.test(sub)){
+      echoCmd(c);
+      out('Frontend is his supporting act: <span class="ac">React + TypeScript</span> on TicketHub, Flutter for Roamly, Bootstrap on PlayHub PU. Backend is home ground.');
+      return true;
+    }
+    /* otherwise fall through to normal Q&A with the sub-question */
+  }
+  return false;
+}
+function shell(raw){
+  var c=raw.trim();if(!c)return true;
+  var parts=c.match(/"([^"]*)"|'([^']*)'|\S+/g)||[];
+  parts=parts.map(function(x){return x.replace(/^["']|["']$/g,"");});
+  var cmd=(parts[0]||"").toLowerCase(),args=parts.slice(1),arg=(args[0]||"").toLowerCase();
+  echoCmd(c);
+  switch(cmd){
+    case "help": case "man":
+      if(arg&&CMDS.indexOf(arg)>-1&&arg!=="help")preOut(arg+" — type <span class=\"ac\">help</span> for the full command list, or just try it.");
+      else preOut(helpText());
+      return true;
+    case "whoami": lastTopic="about";out('<span class="ac">Rushikesh Kushare</span> — Java Backend Developer · Vadodara · <span class="gr">open_to_work</span>');return true;
+    case "pwd": out("/home/rushikesh"+(cwd==="~"?"":"/"+cwd.replace("~/","")));return true;
+    case "ls":
+      if(arg==="projects"||arg==="work"){lastTopic="projects";preOut(CAT.projects);}
+      else if(arg==="skills"){lastTopic="skills";preOut(SKILLS.join("  ·  "));}
+      else if(arg&&SECTIONS[arg])preOut(arg+"/  <span class=\"dim2\">(cd "+arg+" to open, cat "+arg+" to read)</span>");
+      else preOut('<span class="ac">about/</span>  <span class="ac">skills/</span>  <span class="ac">work/</span>  <span class="ac">journey/</span>  <span class="ac">hire/</span>  <span class="gr">roamly.live</span>  resume.txt');
+      return true;
+    case "cd": {
+      var dest=!arg||arg==="~"||arg==="/"?"~":arg===".."?"~":arg.replace(/^\//,"").replace(/\/$/,"");
+      if(dest==="~"){cwd="~";setPrompt();scrollToId("top");out("~ home — first screen. Type <span class=\"ac\">ls</span> to see sections.");}
+      else if(SECTIONS[dest]){lastTopic=SECTIONS[dest]==="work"?"projects":SECTIONS[dest];cwd="~/"+SECTIONS[dest];setPrompt();scrollToId(SECTIONS[dest]);out("→ /"+SECTIONS[dest]+" <span class=\"gr\">200 OK</span>");}
+      else out('cd: no such section: '+esc(arg)+' — try <span class="ac">ls</span>');
+      return true;}
+    case "cat": {
+      var key=arg.replace(/\.txt$/,"");
+      if(key==="resume"){out('No fake file here — ask Rishi and he sends the latest resume: '+L.email+' · '+L.linkedin);}
+      else if(CAT[key]){lastTopic=key==="work"?"projects":key;preOut(CAT[key]);}
+      else out('cat: '+esc(arg||"(nothing)")+': no such file — try <span class="ac">cat about</span>, <span class="ac">cat skills</span>, <span class="ac">cat projects</span>');
+      return true;}
+    case "clear": tout.innerHTML="";out('Cleared. Type <span class="ac">help</span> or ask me anything about Rushikesh.');return true;
+    case "history":
+      preOut(hist.length?hist.map(function(h,i){return "  "+(i+1)+"  "+esc(h);}).join("\n"):"(no commands yet)");
+      return true;
+    case "echo": out(esc(args.join(" "))||"");return true;
+    case "date": case "time": out(esc(new Date().toLocaleString()));return true;
+    case "uptime": out("rushikesh-backend up "+uptimeStr()+" · status <span class=\"gr\">● RUNNING</span>");return true;
+    case "status": preOut('service:  rushikesh-backend\nstatus:   <span class="gr">● RUNNING</span>\nport:     8080\nregion:   vadodara-in\nuptime:   '+uptimeStr()+'\nowner:    <span class="gr">open_to_work</span>');return true;
+    case "ping": {
+      var host=arg||"rushi";
+      if(host==="rushi"||host==="rushikesh"||host==="rushi.is-a.dev"){
+        var lines=["PING rushi (rushi.is-a.dev): 56 data bytes"];
+        for(var i=0;i<3;i++)lines.push("64 bytes from rushi: icmp_seq="+i+" time="+(4+Math.floor(Math.random()*14))+"."+Math.floor(Math.random()*9)+" ms");
+        lines.push("--- rushi ping statistics: 3 transmitted, 3 received, 0% packet loss — he replies to email too: "+L.email);
+        preOut(lines.join("\n"));
+      }else out("ping: unknown host "+esc(host)+" — try <span class=\"ac\">ping rushi</span>");
+      return true;}
+    case "neofetch": lastTopic="about";
+      preOut('<span class="ac">        __</span>     <span class="gr">rushikesh</span>@<span class="gr">backend</span>\n'+
+          '<span class="ac">       / /</span>     ─────────────────\n'+
+          '<span class="ac">      / /</span>      OS: Java Backend Developer\n'+
+          '<span class="ac">  ___/ /</span>       Kernel: Spring Boot · REST APIs\n'+
+          '<span class="ac"> /____/</span>        Shell: rishi-agent (this CMD)\n'+
+          '               Stack: Java · MySQL · MongoDB · Flutter · Node.js\n'+
+          '               Live: Roamly ● · Location: Vadodara, IN\n'+
+          '               Status: <span class="gr">open_to_work</span> · Uptime: '+uptimeStr());
+      return true;
+    case "tree":
+      preOut('rushikesh/\n├── about/\n├── skills/\n├── work/\n│   ├── roamly <span class="gr">● LIVE</span>\n│   ├── playhub\n│   ├── tickethub\n│   ├── research-paper\n│   └── oss-pr-107 (in review)\n├── journey/\n└── hire/  <span class="dim2">POST /hire-me</span>');
+      return true;
+    case "grep": {
+      if(!args.length){out('usage: <span class="ac">grep</span> &lt;skill&gt; — e.g. grep spring');return true;}
+      var term=args.join(" ").toLowerCase();
+      var hits=SKILLS.filter(function(sk){return sk.toLowerCase().indexOf(term)>-1;});
+      if(hits.length)out('<span class="gr">match:</span> '+esc(hits.join(", "))+' — yes, that is in his stack. Ask me <span class="ac">does he know '+esc(term)+'?</span> for proof.');
+      else if(TECH_NO.indexOf(term)>-1)out('<span class="ac">no match:</span> '+esc(term)+' is not in his core stack yet — honest answer. His depth is Java + Spring Boot + databases; currently learning Spring AI.');
+      else out('<span class="ac">no match</span> for "'+esc(term)+'" in his skill list. Try <span class="ac">ls skills</span> to see the full list.');
+      return true;}
+    case "open": {
+      var target=arg;
+      if(LINKS[target]){
+        lastLink=target;lastTopic=target==="roamly"?"roamly":target==="pr"?"oss":"contact";out('opening <span class="ac">'+esc(target)+'</span> ↗ '+esc(LINKS[target]));
+        if(target==="email")window.location.href=LINKS[target];
+        else window.open(LINKS[target],"_blank","noopener");
+        logReq("OPEN","/"+target,"200 OK");
+      }else out('open: unknown target '+esc(arg||"(nothing)")+' — try <span class="ac">open roamly</span>, <span class="ac">open github</span>, <span class="ac">open pr</span>, <span class="ac">open email</span>');
+      return true;}
+    case "hire":
+      lastTopic="hire";cwd="~/hire";setPrompt();scrollToId("hire");
+      out('POST /hire-me → taking you there. Short version: Java/Spring Boot depth, Roamly live, <span class="gr">open_to_work</span>. Email: '+L.email);
+      return true;
+    case "resume":
+      out('No fake download here — email Rishi and he sends the latest resume: '+L.email+' · full profile on '+L.linkedin+'.');
+      return true;
+    case "contact": lastTopic="contact";preOut(CAT.contact);return true;
+    case "skills": lastTopic="skills";preOut(CAT.skills);return true;
+    case "projects": lastTopic="projects";preOut(CAT.projects);return true;
+    case "exit": case "quit":
+      out('There is no exit from a good portfolio. 🙂 Status remains <span class="gr">open_to_work</span> — type <span class="ac">hire</span> or ask me anything.');
+      return true;
+    case "sudo":
+      out('nice try. Permission granted anyway — he is <span class="gr">open_to_work</span>.');
+      return true;
+  }
+  return false;
+}
 function ask(raw){
   var q=(raw||"").trim();if(!q)return;
   if(busy){queue.push(q);return;}
   busy=true;
-  tprint('<span class="cmd">you@ask:~$ '+esc(q)+'</span>');
+  echoCmd(q);
   var think=tprint('<span class="who">rishi-agent&gt;</span> <span class="thinking">thinking<i>…</i></span>');
   setTimeout(function(){
     think.remove();
-    streamAnswer(answerFor(q),function(){
+    lastTopic=detectTopic(q);if(lastTopic==="roamly")lastLink="roamly";if(lastTopic==="oss")lastLink="pr";streamAnswer(answerFor(q),function(){
       busy=false;logReq("ASK","/rishi-agent","200 OK");
-      if(queue.length)ask(queue.shift());
+      if(queue.length)runCmd(queue.shift());
     });
   },reduced?0:420);
 }
-var scrollCmds={skills:"skills",projects:"work",hire:"hire"};
 function runCmd(raw){
   var c=(raw||"").trim();if(!c)return;
-  var key=c.toLowerCase();
-  if(key==="clear"){tout.innerHTML="";tprint('<span class="who">rishi-agent&gt;</span> <span class="ans">Cleared. Ask me anything about Rushikesh.</span>');return;}
-  if(key==="sudo"){tprint('<span class="cmd">you@ask:~$ '+esc(c)+'</span>');tprint('<span class="who">rishi-agent&gt;</span> <span class="ans">nice try. Permission granted anyway — he is <span class="gr">open_to_work</span>.</span>');return;}
+  if(hist[hist.length-1]!==c)hist.push(c);
+  histIdx=-1;histDraft="";
+  var first=(c.split(/\s+/)[0]||"").toLowerCase();
+  if(contextIntent(c))return;
+  if(CMDS.indexOf(first)>-1){shell(c);return;}
+  /* single unknown word = shell-style error; a real question goes to the agent */
+  if(!/\s/.test(c)&&c.length>1&&!/^(hi+|hello+|hey+|bye|thanks|thank|namaste|joke|answer|riddle)$/.test(first)&&!/^[\d(]/.test(c)&&!/^sqrt/i.test(c)){
+    echoCmd(c);
+    var near=closest(first);
+    out('rishi-agent: command not found: '+esc(first)+(near?' — did you mean <span class="ac">'+near+'</span>?':'')+' Type <span class="ac">help</span>, or ask a question like <span class="ac">why hire him?</span>');
+    return;
+  }
   ask(c);
-  if(scrollCmds[key]){var el=document.getElementById(scrollCmds[key]);setTimeout(function(){el.scrollIntoView({behavior:reduced?"auto":"smooth"});},1800);}
 }
 tprint('<span class="who">rishi-agent&gt;</span> <span class="ans">'+greetReply()+'</span>');
-tin.addEventListener("keydown",function(e){if(e.key==="Enter"){runCmd(tin.value);tin.value="";}});
-document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-q");if(q)ask(q);else runCmd(b.getAttribute("data-cmd"));tin.focus();});});
+tprint('<span class="ans dim2">This is a real CMD — type <span class="ac">help</span>, <span class="ac">ls</span>, <span class="ac">neofetch</span>, or ask me anything about Rushikesh.</span>');
+setPrompt();
+tin.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){var v=tin.value;tin.value="";runCmd(v);}
+  else if(e.key==="ArrowUp"){e.preventDefault();if(hist.length){if(histIdx===-1){histDraft=tin.value;histIdx=hist.length-1;}else if(histIdx>0)histIdx--;tin.value=hist[histIdx];}}
+  else if(e.key==="ArrowDown"){e.preventDefault();if(histIdx>-1){histIdx++;tin.value=histIdx>=hist.length?(histIdx=-1,histDraft):hist[histIdx];}}
+  else if(e.key==="Tab"){
+    e.preventDefault();
+    var v=tin.value,sp=v.lastIndexOf(" ");
+    var frag=(sp>-1?v.slice(sp+1):v).toLowerCase();
+    if(!frag)return;
+    var pool=sp>-1?Object.keys(SECTIONS).concat(Object.keys(LINKS)).concat(["about","skills","projects","journey","contact","resume"]):CMDS;
+    var matches=pool.filter(function(x){return x.indexOf(frag)===0;});
+    if(matches.length===1)tin.value=(sp>-1?v.slice(0,sp+1):"")+matches[0]+(sp>-1?"":" ");
+    else if(matches.length>1){echoCmd(v);out(matches.join("   "));}
+  }
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="l"){e.preventDefault();shell("clear");}
+  else if(e.ctrlKey&&e.key.toLowerCase()==="c"){e.preventDefault();echoCmd(tin.value+"^C");tin.value="";histIdx=-1;}
+});
+document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-q");if(q)runCmd(q);else runCmd(b.getAttribute("data-cmd"));tin.focus();});});
 })();
 </script>
 </body>
