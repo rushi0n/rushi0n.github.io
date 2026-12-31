@@ -397,19 +397,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <div class="post-grid">
 <div class="reveal">
 <p class="lede">I'm open to Java, backend and software developer intern &amp; fresher roles.</p>
-<p class="body" style="margin-bottom:8px">Two simple ways to reach me, in order:</p><p class="voice-note" style="margin-bottom:0">1 · Request an AI assistant phone call &nbsp;&nbsp; 2 · Email me directly</p>
-<form class="call-form" id="call-form">
-<label for="call-name">Your name</label>
-<input id="call-name" name="name" type="text" autocomplete="name" placeholder="Mr. Sharma" required>
-<label for="call-phone">Mobile number</label>
-<input id="call-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
-<label class="consent"><input type="checkbox" required> <span>Call me now. Rushikesh's AI assistant will call this number.</span></label>
-<button class="voice-call" type="submit" aria-label="Request a phone call from Rushikesh's AI assistant">
-<span class="vc-dot" aria-hidden="true"></span>
-<span><b>Call Me — Talk to Rushikesh's AI Assistant</b><small>Real phone call · job, project or message</small></span>
-</button>
-<p class="voice-note" id="call-status" role="status">POST /request-call → the AI assistant calls your phone, notes your name, company and requirement, and reports to Rushikesh.</p>
-</form>
+<p class="body" style="margin-bottom:26px">The fastest way to reach me is email — I reply to every genuine opportunity.</p>
 <a class="big-mail" href="mailto:rushikushare99@gmail.com">rushikushare99@gmail.com</a>
 <div class="headers">
 <a href="https://github.com/rushi0n" target="_blank" rel="noopener"><span>X-GitHub:</span><b>github.com/rushi0n ↗</b></a>
@@ -1109,10 +1097,6 @@ tin.addEventListener("keydown",function(e){
 });
 document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-q");if(q)runCmd(q);else runCmd(b.getAttribute("data-cmd"));tin.focus();});});
 })();
-</script>
-<script>
-document.getElementById('call-form').addEventListener('submit',async function(e){e.preventDefault();var st=document.getElementById('call-status');var btn=this.querySelector('button');btn.disabled=true;st.textContent='Requesting your call… please keep your phone nearby.';
-try{var r=await fetch(window.RISHI_CALL_API||'/api/request-call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('call-name').value.trim(),phone:document.getElementById('call-phone').value.trim()})});var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||'Call service is busy right now. Please email Rushikesh.');st.textContent=d.message||'Calling you now. Please pick up the call.';}catch(err){st.textContent=err.message||'Call service is busy right now. Please email Rushikesh.';}btn.disabled=false;});
 </script>
 </body>
 </html>
