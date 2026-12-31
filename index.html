@@ -37,7 +37,7 @@ a{color:inherit}
 .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#140c00;padding:.5rem 1rem;font-family:var(--mono);z-index:99}
 .skip:focus{left:0}
 .wrap{width:min(1240px,100% - clamp(32px,7vw,96px));margin-inline:auto}
-.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:50;background:rgba(10,10,9,.94);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:50;background:#0a0a09;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
 .bar-in{height:100%;display:flex;align-items:center;gap:18px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -85,12 +85,12 @@ h1 .dotp{color:var(--accent);-webkit-text-stroke:0}
 .log b{color:var(--muted);font-weight:400}.log .lv{color:var(--green)}.log .ac{color:var(--accent)}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;align-items:start;padding-block:26px 30px;gap:30px}h1{font-size:clamp(46px,13.5vw,76px)}.resp pre{min-height:0}}
-section{padding-block:clamp(56px,9vh,96px);scroll-margin-top:calc(var(--bar) + 8px)}
+section{padding-block:clamp(48px,7vh,76px);scroll-margin-top:calc(var(--bar) + 8px)}
 .sec-head{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--paper);padding-top:16px;margin-bottom:14px;flex-wrap:wrap}
 .sec-head .route{font-family:var(--mono);font-size:13px;color:var(--accent)}
 .sec-head h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em;line-height:1.05;text-transform:uppercase;font-weight:800}
 .sec-head .note{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
-.sec-sub{color:var(--muted);max-width:68ch;margin-bottom:38px;font-size:16.5px}
+.sec-sub{color:var(--muted);max-width:68ch;margin-bottom:30px;font-size:16.5px}
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px)}
 .lede{font-size:clamp(20px,2.5vw,27px);line-height:1.4;font-weight:600}
 .lede em{font-style:normal;color:var(--accent)}
@@ -161,17 +161,21 @@ p.body{color:var(--muted);margin-top:18px;max-width:58ch}
 .commit .tags span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:2px 9px;margin-right:6px}
 .commit.now::before{background:var(--green);border-color:var(--green)}
 .post-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:start}
-.big-mail{font-size:clamp(21px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;word-break:break-all;text-decoration:none;border-bottom:3px solid var(--accent)}
+.big-mail{font-size:clamp(19px,2.6vw,29px);font-weight:800;letter-spacing:-.02em;word-break:break-all;text-decoration:none;border-bottom:3px solid var(--accent)}
 .big-mail:hover{color:var(--accent)}
-.composer{border:1px solid var(--line);background:var(--ink2);font-family:var(--mono);font-size:13.5px}
+.composer{border:1px solid var(--line);background:var(--ink2);font-family:var(--mono);font-size:13.5px;position:sticky;top:calc(var(--bar) + 18px)}
 .composer pre{padding:18px 16px;white-space:pre-wrap;word-break:break-word;line-height:1.8;color:var(--muted)}
 .send{display:block;text-align:center;background:var(--accent);color:#140c00;font-weight:700;text-decoration:none;padding:16px;font-family:var(--mono);font-size:14.5px}
-.voice-call{display:flex;align-items:center;gap:14px;width:100%;margin:28px 0 10px;padding:18px;background:var(--ink2);border:1px solid var(--accent);color:var(--paper);font-family:var(--mono);text-align:left;cursor:pointer}
-.voice-call:hover{background:#1a1408}
+.voice-call{display:flex;align-items:center;gap:14px;width:100%;margin:22px 0 10px;padding:20px;background:var(--accent);border:1px solid var(--accent);color:#140c00;min-height:64px;font-family:var(--mono);text-align:left;cursor:pointer}
+.voice-call:hover{background:var(--paper)}
 .voice-call .vc-dot{width:12px;height:12px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
-.voice-call b{display:block;font-size:16px;color:var(--accent)}
-.voice-call small{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;line-height:1.5}
-.voice-note{font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.6;margin-bottom:22px}
+.voice-call b{display:block;font-size:17px;color:#140c00}
+.voice-call small{display:block;margin-top:4px;color:#4a3208;font-size:13px;line-height:1.5}
+.voice-note{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+.call-form{margin-top:22px}.call-form label{display:block;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:14px 0 6px}
+.call-form input[type=text],.call-form input[type=tel]{width:100%;min-height:48px;background:var(--ink2);border:1px solid var(--line);color:var(--paper);font-family:var(--mono);font-size:15px;padding:12px 14px}
+.call-form input:focus{border-color:var(--accent);outline:none}
+.call-form .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.5}.call-form .consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
 .send:hover{background:var(--paper)}
 .headers{font-family:var(--mono);font-size:13px;margin-top:26px;border-top:1px solid var(--line)}
 .headers a{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted)}
@@ -393,17 +397,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <div class="post-grid">
 <div class="reveal">
 <p class="lede">I'm open to Java, backend and software developer intern &amp; fresher roles.</p>
-<p class="body" style="margin-bottom:26px">The fastest way to reach me is email — I reply to every genuine opportunity. Or talk to my AI assistant: it will take your details and notify me.</p>
-<button class="voice-call" type="button" data-heyarlo-call aria-label="Talk to Rushikesh's AI assistant by voice">
+<p class="body" style="margin-bottom:8px">Two simple ways to reach me, in order:</p><p class="voice-note" style="margin-bottom:0">1 · Request an AI assistant phone call &nbsp;&nbsp; 2 · Email me directly</p>
+<form class="call-form" id="call-form">
+<label for="call-name">Your name</label>
+<input id="call-name" name="name" type="text" autocomplete="name" placeholder="Mr. Sharma" required>
+<label for="call-phone">Mobile number</label>
+<input id="call-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
+<label class="consent"><input type="checkbox" required> <span>Call me now. Rushikesh's AI assistant will call this number.</span></label>
+<button class="voice-call" type="submit" aria-label="Request a phone call from Rushikesh's AI assistant">
 <span class="vc-dot" aria-hidden="true"></span>
-<span><b>Talk to Rushikesh's AI Assistant</b><small>Voice call in your browser · job, project or message · Sir/Ma'am, please speak after the greeting</small></span>
+<span><b>Call Me — Talk to Rushikesh's AI Assistant</b><small>Real phone call · job, project or message</small></span>
 </button>
-<p class="voice-note">POST /voice-call → AI assistant replies by voice, notes your name, company and requirement, and reports to Rushikesh. Microphone permission required.</p>
+<p class="voice-note" id="call-status" role="status">POST /request-call → the AI assistant calls your phone, notes your name, company and requirement, and reports to Rushikesh.</p>
+</form>
 <a class="big-mail" href="mailto:rushikushare99@gmail.com">rushikushare99@gmail.com</a>
 <div class="headers">
 <a href="https://github.com/rushi0n" target="_blank" rel="noopener"><span>X-GitHub:</span><b>github.com/rushi0n ↗</b></a>
 <a href="https://www.linkedin.com/in/rushikesh-kushare-781375312/" target="_blank" rel="noopener"><span>X-LinkedIn:</span><b>rushikesh-kushare ↗</b></a>
-<a href="#work"><span>X-Live-Demo:</span><b>Roamly — see /work ↑</b></a>
 </div>
 </div>
 <div class="composer reveal">
@@ -1100,6 +1110,9 @@ tin.addEventListener("keydown",function(e){
 document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-q");if(q)runCmd(q);else runCmd(b.getAttribute("data-cmd"));tin.focus();});});
 })();
 </script>
-<script src="https://heyarlo.co/widget/heyarlo.js" data-agent-id="a_ouuxguuwr3" data-launcher="none" defer></script>
+<script>
+document.getElementById('call-form').addEventListener('submit',async function(e){e.preventDefault();var st=document.getElementById('call-status');var btn=this.querySelector('button');btn.disabled=true;st.textContent='Requesting your call… please keep your phone nearby.';
+try{var r=await fetch(window.RISHI_CALL_API||'/api/request-call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('call-name').value.trim(),phone:document.getElementById('call-phone').value.trim()})});var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||'Call service is busy right now. Please email Rushikesh.');st.textContent=d.message||'Calling you now. Please pick up the call.';}catch(err){st.textContent=err.message||'Call service is busy right now. Please email Rushikesh.';}btn.disabled=false;});
+</script>
 </body>
 </html>
