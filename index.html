@@ -176,10 +176,11 @@ p.body{color:var(--muted);margin-top:18px;max-width:58ch}
 .call-form input[type=text],.call-form input[type=tel]{width:100%;min-height:48px;background:var(--ink2);border:1px solid var(--line);color:var(--paper);font-family:var(--mono);font-size:15px;padding:12px 14px}
 .call-form input:focus{border-color:var(--accent);outline:none}
 .call-form .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.5}.call-form .consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
-.call-toggle{display:flex;align-items:center;gap:9px;width:100%;margin:18px 0 0;padding:13px 4px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:13px;cursor:pointer;min-height:44px;text-align:left}
+.or-line{display:flex;align-items:center;gap:12px;margin:14px 16px 2px;color:var(--faint);font-family:var(--mono);font-size:12px}.or-line::before,.or-line::after{content:'';flex:1;border-top:1px solid var(--line)}
+.call-toggle{display:flex;align-items:center;gap:9px;width:calc(100% - 32px);margin:10px 16px 16px;padding:12px 14px;background:none;border:1px solid var(--line);color:var(--paper);font-family:var(--mono);font-size:13px;cursor:pointer;min-height:44px;text-align:left}
 .call-toggle:hover{color:var(--accent)} .call-toggle b{color:var(--paper);font-weight:400;margin-left:auto}
 .call-toggle .vc-dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-.call-box{display:none;max-width:420px;margin:14px 0 4px}
+.call-box{display:none;margin:0 16px 16px}
 .call-box.open{display:block}
 .call-box label{display:block;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:6px}
 .call-box .row{display:flex;gap:8px}
@@ -416,13 +417,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <a href="https://github.com/rushi0n" target="_blank" rel="noopener"><span>X-GitHub:</span><b>github.com/rushi0n ↗</b></a>
 <a href="https://www.linkedin.com/in/rushikesh-kushare-781375312/" target="_blank" rel="noopener"><span>X-LinkedIn:</span><b>rushikesh-kushare ↗</b></a>
 </div>
-<button class="call-toggle" type="button" id="call-toggle" aria-expanded="false" aria-controls="call-box"><span class="vc-dot" aria-hidden="true"></span><span>X-Call:</span><b>AI Assistant ↗</b></button>
-<form class="call-box" id="call-box">
-<label for="call-phone">Your mobile number</label>
-<div class="row"><input id="call-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" required><button type="submit">Call me</button></div>
-<label class="consent"><input type="checkbox" required><span>Call this number now.</span></label>
-<p class="call-status" id="call-status" role="status"></p>
-</form>
 </div>
 <div class="composer reveal">
 <div class="resp-head"><span class="method" style="color:var(--accent)">POST</span><span>/hire-me</span><span class="status" style="color:var(--accent);border-color:#5a3d10">awaiting…</span></div>
@@ -434,6 +428,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
   <span class="k">"message"</span><span class="p">:</span> <span class="s">"We liked your work. Let's talk."</span>
 <span class="p">}</span></pre>
 <a class="send" href="mailto:rushikushare99@gmail.com?subject=Opportunity%20for%20Rushikesh%20Kushare%20%E2%80%94%20Java%20Backend%20Developer">▶ Send Request</a>
+<div class="or-line"><span>or</span></div>
+<button class="call-toggle" type="button" id="call-toggle" aria-expanded="false" aria-controls="call-box"><span class="vc-dot" aria-hidden="true"></span><span>Call AI Assistant</span><b>phone ↗</b></button>
+<form class="call-box" id="call-box">
+<label for="call-phone">Your mobile number</label>
+<div class="row"><input id="call-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" required><button type="submit">Call me</button></div>
+<label class="consent"><input type="checkbox" required><span>Call this number now.</span></label>
+<p class="call-status" id="call-status" role="status"></p>
+</form>
+
 </div>
 </div>
 </div></section>
