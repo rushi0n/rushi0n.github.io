@@ -166,6 +166,12 @@ p.body{color:var(--muted);margin-top:18px;max-width:58ch}
 .composer{border:1px solid var(--line);background:var(--ink2);font-family:var(--mono);font-size:13.5px}
 .composer pre{padding:18px 16px;white-space:pre-wrap;word-break:break-word;line-height:1.8;color:var(--muted)}
 .send{display:block;text-align:center;background:var(--accent);color:#140c00;font-weight:700;text-decoration:none;padding:16px;font-family:var(--mono);font-size:14.5px}
+.voice-call{display:flex;align-items:center;gap:14px;width:100%;margin:28px 0 10px;padding:18px;background:var(--ink2);border:1px solid var(--accent);color:var(--paper);font-family:var(--mono);text-align:left;cursor:pointer}
+.voice-call:hover{background:#1a1408}
+.voice-call .vc-dot{width:12px;height:12px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
+.voice-call b{display:block;font-size:16px;color:var(--accent)}
+.voice-call small{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.voice-note{font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.6;margin-bottom:22px}
 .send:hover{background:var(--paper)}
 .headers{font-family:var(--mono);font-size:13px;margin-top:26px;border-top:1px solid var(--line)}
 .headers a{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted)}
@@ -387,7 +393,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;font-family:var(--mo
 <div class="post-grid">
 <div class="reveal">
 <p class="lede">I'm open to Java, backend and software developer intern &amp; fresher roles.</p>
-<p class="body" style="margin-bottom:26px">The fastest way to reach me is email — I reply to every genuine opportunity.</p>
+<p class="body" style="margin-bottom:26px">The fastest way to reach me is email — I reply to every genuine opportunity. Or talk to my AI assistant: it will take your details and notify me.</p>
+<button class="voice-call" type="button" data-heyarlo-call aria-label="Talk to Rushikesh's AI assistant by voice">
+<span class="vc-dot" aria-hidden="true"></span>
+<span><b>Talk to Rushikesh's AI Assistant</b><small>Voice call in your browser · job, project or message · Sir/Ma'am, please speak after the greeting</small></span>
+</button>
+<p class="voice-note">POST /voice-call → AI assistant replies by voice, notes your name, company and requirement, and reports to Rushikesh. Microphone permission required.</p>
 <a class="big-mail" href="mailto:rushikushare99@gmail.com">rushikushare99@gmail.com</a>
 <div class="headers">
 <a href="https://github.com/rushi0n" target="_blank" rel="noopener"><span>X-GitHub:</span><b>github.com/rushi0n ↗</b></a>
@@ -1089,5 +1100,6 @@ tin.addEventListener("keydown",function(e){
 document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-q");if(q)runCmd(q);else runCmd(b.getAttribute("data-cmd"));tin.focus();});});
 })();
 </script>
+<script src="https://heyarlo.co/widget/heyarlo.js" data-agent-id="a_ouuxguuwr3" data-launcher="none" defer></script>
 </body>
 </html>
